@@ -9,3 +9,5 @@
 7. Record inventory usage until the threshold is crossed; confirm a reorder alert appears.
 8. Open Evidence and confirm each action is appended with a linked digest.
 9. Anchor the latest digest; without a signer it must return prepared mode, and with `SOLANA_SECRET_KEY` it must return a confirmed devnet transaction.
+10. Open AI Agent, run a full audit, and confirm the response contains a real Groq model receipt, selected bounded tool, deterministic facts, and evidence hash.
+11. Connect Phantom or Solflare, sign the one-time challenge, and confirm the UI reports the real devnet balance plus a confirmed devnet anchor transaction.
