@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ServeTrace
 
-## Getting Started
+Restaurant compliance controls that turn temperature readings, corrective actions, labor-safe schedules, and inventory movement into enforceable operating decisions and tamper-evident proof.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `/` for the public site, `/app` for the management console, and `/kitchen` for the live service board.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run type-check
+npm test
+npm run build
+```
 
-## Learn More
+The default adapter is an in-memory operational demo so every workflow runs without external credentials. `supabase/migrations/001_servetrace_core.sql` contains the production schema, RLS, append-only restrictions, and atomic temperature enforcement function.
 
-To learn more about Next.js, take a look at the following resources:
+## Integrations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `GROQ_API_KEY` adds a grounded schedule rationale. Deterministic validation remains authoritative.
+- `SOLANA_SECRET_KEY` accepts a JSON byte array and anchors only the latest SHA-256 evidence digest to Solana devnet.
+- Supabase environment variables are reserved for the production data adapter.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Never commit real keys. Copy `.env.example` to `.env.local` and keep secrets local.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `docs/PRODUCT_STRATEGY.md` and `docs/WORKFLOW_ACCEPTANCE.md` for the product thesis and complete MVP test sequence.
