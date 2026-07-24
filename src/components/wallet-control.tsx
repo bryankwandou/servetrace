@@ -37,7 +37,7 @@ export function WalletControl({ compact = false, onVerified }: { compact?: boole
       if (!challengeResponse.ok) throw new Error(challenge.error ?? "Unable to create wallet challenge");
       const signed = await provider.signMessage(new TextEncoder().encode(challenge.message), "utf8");
       const signature = signed instanceof Uint8Array ? signed : signed.signature;
-      const verifyResponse = await fetch("/api/wallet/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address: publicKey, message: challenge.message, signature: signatureToBase64(signature) }) });
+      const verifyResponse = await fetch("/api/wallet/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address: publicKey, message: challenge.message, challengeToken: challenge.challengeToken, signature: signatureToBase64(signature) }) });
       const verification = await verifyResponse.json();
       if (!verifyResponse.ok) throw new Error(verification.error ?? "Wallet verification failed");
       setStatus("verified");

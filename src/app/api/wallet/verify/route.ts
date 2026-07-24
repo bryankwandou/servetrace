@@ -6,7 +6,7 @@ import { verifyWalletChallenge } from "@/lib/wallet-verification";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const address = verifyWalletChallenge(String(body.address ?? ""), String(body.message ?? ""), String(body.signature ?? ""));
+    const address = verifyWalletChallenge(String(body.address ?? ""), String(body.message ?? ""), String(body.signature ?? ""), String(body.challengeToken ?? ""));
     const connection = new Connection(process.env.SOLANA_RPC_URL ?? "https://api.devnet.solana.com", "confirmed");
     const lamports = await connection.getBalance(new (await import("@solana/web3.js")).PublicKey(address));
     const event = appendAuditEvent("proof", `Wallet ${address.slice(0, 6)}…${address.slice(-6)} ownership verified by signed challenge.`, address);
