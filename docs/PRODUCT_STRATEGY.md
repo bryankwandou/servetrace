@@ -17,6 +17,13 @@ ServeTrace fixes that by making enforcement and proof the product:
 3. AI can propose schedules but cannot overrule deterministic labor constraints.
 4. Inventory movements become operational evidence rather than an isolated count.
 5. Public-chain anchoring stores only evidence digests, never private operating data.
+6. Operator wallet verification creates portable proof of who approved or witnessed a compliance event without making wallet ownership a permission bypass.
+
+## Governed agent position
+
+ServeTrace does not sell an autonomous chatbot. The agent is an operational router: Groq interprets the manager's request and selects one bounded tool, while the server computes facts and executes actions under existing hard rules. This prevents a persuasive model response from clearing a food-safety block or publishing an illegal schedule.
+
+Every agent run returns the selected tool, model, provider request receipt, deterministic observations, next actions, and a linked evidence hash. That makes the AI feature demonstrable and auditable rather than decorative.
 
 ## Buyer and business model
 
